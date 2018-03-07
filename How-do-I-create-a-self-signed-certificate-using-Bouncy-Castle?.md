@@ -1,9 +1,9 @@
 Occasionally, you might find that you need to create a self-signed server certificate. If you’re on Windows, your options are basically:
 
-* Use makecert from the Windows SDK.
+* Use **makecert** from the Windows SDK.
 * Install OpenSSL.
-* Use the Crypto API. This is hard enough to use from C++. If you’re on C#, good luck with that.
-* Head over to the Legion of the Bouncy Castle, and use their excellent API, which covers all manner of cryptography shenanigans.
+* Use the [Crypto API](http://msdn.microsoft.com/en-us/library/windows/desktop/aa380255.aspx). This is hard enough to use from C++. If you’re on C#, [good luck with that](http://blogs.msdn.com/b/dcook/archive/2008/11/25/creating-a-self-signed-certificate-in-c.aspx).
+* Head over to the [Legion of the Bouncy Castle](http://www.bouncycastle.org/csharp/), and use their excellent API, which covers all manner of cryptography shenanigans.
 
 ## Using Bouncy Castle
 In this example, I’ll show you how to create a self-signed server certificate using C# and the Bouncy Castle .NET API.
@@ -12,7 +12,7 @@ In order to follow along, create a new project and then use NuGet to add the “
 
 The basic idea is this:
 
-1. Create a CertificateGenerator.
+1. Create a **CertificateGenerator**.
 1. Set a bunch of properties.
 1. Ask it to generate the certificate.
 
@@ -31,7 +31,8 @@ Also present in a certificate are usually the following fields:
 * A thumbprint; this is the bit signed by the issuer’s private key.
 * The issuer’s name.
 * A date range for which the certificate is valid.
-Note that, for Bouncy Castle, if you don’t fill in the following fields, you’ll get an InvalidOperationException containing “not all mandatory fields set in V3 TBScertificate generator”:
+
+Note that, for Bouncy Castle, if you don’t fill in the following fields, you’ll get an **InvalidOperationException** containing “not all mandatory fields set in V3 TBScertificate generator”:
 
 * Serial number
 * Signature algorithm
@@ -39,6 +40,7 @@ Note that, for Bouncy Castle, if you don’t fill in the following fields, you�
 * Subject Name – or a Subject Alternative Name (SAN).
 * Date range (not before, not after).
 * Subject Public Key.
+
 In the case of self-signed certificates, the subject and the issuer are one and the same, which simplifies the code a little.
 
 ## Generating Random Numbers
@@ -114,7 +116,7 @@ var subjectKeyPair = keyPairGenerator.GenerateKeyPair();
 certificateGenerator.SetPublicKey(subjectKeyPair.Public);
 ```
 
-In this example, strength is the key length, in bits. For RSA, 2048-bits should be considered the minimum acceptable these days.
+In this example, **strength** is the key length, in bits. For RSA, 2048-bits should be considered the minimum acceptable these days.
 
 ## Generating the Certificate
 To generate the certificate, we need to provide the issuer’s private key. Because this is a self-signed certificate, this is the same as the subject private key.
@@ -123,7 +125,7 @@ var issuerKeyPair = subjectKeyPair;
 var certificate = certificateGenerator.Generate(issuerKeyPair.Private, random);
 ```
 ## What’s Next?
-Well, we’ve generated an X509v3 certificate using the Bouncy Castle libraries. Unfortunately, we’re still a short way from actually using it. I’ll show how to export the certificate to a .CER file (and the private key to a .PFX file) in the next installment…
+Well, we’ve generated an X509v3 certificate using the Bouncy Castle libraries. Unfortunately, we’re still a short way from actually using it. I’ll show how to export the certificate to a **.CER** file (and the private key to a **.PFX** file) in the next installment…
 
 
 ***
