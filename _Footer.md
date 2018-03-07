@@ -1,0 +1,1 @@
+The original blog posts can be found on [Roger's Blog](http://blog.differentpla.net/blog/2013/03/18/using-bouncy-castle-from-net). Many Thanks Roger! Hope you don't mind this Wiki.
