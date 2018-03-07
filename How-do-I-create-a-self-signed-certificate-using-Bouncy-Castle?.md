@@ -124,3 +124,7 @@ var certificate = certificateGenerator.Generate(issuerKeyPair.Private, random);
 ```
 ## What’s Next?
 Well, we’ve generated an X509v3 certificate using the Bouncy Castle libraries. Unfortunately, we’re still a short way from actually using it. I’ll show how to export the certificate to a .CER file (and the private key to a .PFX file) in the next installment…
+
+
+***
+Thanks to http://blog.differentpla.net/blog/2013/03/18/how-do-i-create-a-self-signed-certificate-using-bouncy-castle
